@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Edit Habit</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="app-wrapper">
+    <div class="container">
+      <h1>EDIT HABIT</h1>
+      <div class="hero-buttons">
+        <a class="btn" href="/calendar">VIEW CALENDAR</a>
+        <a class="btn" href="/">MY HABITS</a>
+      </div>
+      <form action="/edit/<%= habit.id %>" method="post" class="habit-form">
+        <input name="name" value="<%= habit.name %>" required />
+        <textarea name="description" rows="3"><%= habit.description %></textarea>
+        <div style="display:flex;gap:12px;align-items:center;margin-top:12px;">
+          <button type="submit">SAVE</button>
+          <a href="/">CANCEL</a>
+        </div>
+      </form>
+    </div>
+    </div>
+  </body>
+</html>

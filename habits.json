@@ -1,0 +1,40 @@
+[
+  {
+    "name": "Gym",
+    "description": "",
+    "created_at": "2026-08-18T21:19:15.497Z",
+    "id": "1787087955497427",
+    "completions": [
+      "2026-08-17"
+    ]
+  },
+  {
+    "name": "Apply for jobs",
+    "description": "",
+    "created_at": "2026-08-18T21:16:14.574Z",
+    "id": "1787087774574942",
+    "completions": [
+      "2026-08-18",
+      "2026-08-17"
+    ]
+  },
+  {
+    "name": "Reading",
+    "description": "",
+    "created_at": "2026-08-18T19:33:37.020Z",
+    "id": "1787081617020952",
+    "completions": [
+      "2026-08-18",
+      "2026-08-17"
+    ]
+  },
+  {
+    "name": "Walking",
+    "description": "I went on a walk",
+    "created_at": "2026-08-18T19:33:05.603Z",
+    "id": "1787081585603294",
+    "completions": [
+      "2026-08-18"
+    ]
+  }
+]

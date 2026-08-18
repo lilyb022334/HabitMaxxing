@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calendar</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="app-wrapper">
+    <div class="container">
+      <h1>CALENDAR</h1>
+      <div class="hero-buttons">
+        <a class="btn" href="/">MY HABITS</a>
+        <a class="btn" href="/">NEW HABIT</a>
+      </div>
+      <div class="calendar-nav">
+        <a href="/calendar?year=<%= month===0?year-1:year %>&month=<%= month===0?11:month-1 %>">Prev</a>
+        <strong><%= new Date(year, month).toLocaleString('default', { month: 'long' }) %> <%= year %></strong>
+        <a href="/calendar?year=<%= month===11?year+1:year %>&month=<%= month===11?0:month+1 %>">Next</a>
+      </div>
+
+      <section class="month-calendar">
+        <div class="calendar-grid">
+          <div class="weekdays">
+            <span>Sun</span>
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+          </div>
+          <% weeks.forEach(function(week){ %>
+            <div class="week-row">
+              <% week.forEach(function(day){ %>
+                <% if (!day) { %>
+                  <div class="day empty"><div class="date-number"></div><div class="badges"></div></div>
+                <% } else { %>
+                  <div class="day" data-date="<%= day %>">
+                    <div class="date-number"><%= day.slice(-2) %></div>
+                    <div class="badges">
+                      <% habits.forEach(function(h, idx){ %>
+                        <% if ((h.completions||[]).indexOf(day) !== -1) { %>
+                          <span class="badge" data-habit-id="<%= h.id %>" title="<%= h.name %>" style="background: <%= 'hsl(' + ((idx*57)%360) + ',70%,60%)' %>;"><%= h.name.charAt(0).toUpperCase() %></span>
+                        <% } %>
+                      <% }) %>
+                    </div>
+                  </div>
+                <% } %>
+              <% }) %>
+            </div>
+          <% }) %>
+        </div>
+
+        <div class="legend">
+          <% habits.forEach(function(h, idx){ %>
+            <div class="legend-item"><span class="legend-dot" style="background: <%= 'hsl(' + ((idx*57)%360) + ',70%,60%)' %>;"></span><%= h.name %></div>
+          <% }) %>
+        </div>
+      </section>
+      <!-- Day editor modal -->
+      <div id="day-modal" class="modal-overlay hidden">
+        <div class="modal">
+          <div class="modal-header">
+            <h3 id="modal-date">Edit Day</h3>
+            <button id="close-day-modal" class="close-btn">&times;</button>
+          </div>
+          <form id="day-form" class="day-form">
+            <div id="day-habits-list" style="display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto;margin-top:10px;"></div>
+            <div style="display:flex; gap:12px; margin-top:12px;">
+              <button type="submit" class="btn">SAVE</button>
+              <button type="button" id="cancel-day-modal" class="btn">CANCEL</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      
+    </div>
+    </div>
+    <script src="/static/calendar.js"></script>
+  </body>
+</html>

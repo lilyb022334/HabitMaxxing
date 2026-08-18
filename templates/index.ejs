@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Habit Tracker</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="app-wrapper">
+    <div class="container">
+      <h1>HABITMAXXING</h1>
+
+      <div class="hero-buttons">
+        <a class="btn" href="/calendar">VIEW CALENDAR</a>
+        <button id="open-modal" class="btn">NEW HABIT</button>
+      </div>
+
+      <% if (typeof message !== 'undefined' && message) { %>
+        <div class="message"><%= message %></div>
+      <% } %>
+
+      <% if (habits && habits.length) { %>
+        <ul class="habit-list">
+          <% habits.forEach(function(h){ %>
+            <li>
+              <div class="habit-head"><strong><%= h.name %></strong></div>
+              <% if (h.description) { %>
+                <div class="desc"><%= h.description %></div>
+              <% } %>
+              <div class="meta">Added: <%= new Date(h.created_at).toLocaleString([], {year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit'}) %></div>
+              <div class="habit-actions">
+                <a href="/edit/<%= h.id %>">Edit</a>
+                <form action="/delete/<%= h.id %>" method="post" onsubmit="return confirm('Delete this habit?')">
+                  <button type="submit">Delete</button>
+                </form>
+                
+              </div>
+            </li>
+          <% }) %>
+        </ul>
+      <% } else { %>
+        <p>No habits yet. Add one above.</p>
+      <% } %>
+      
+      <!-- Modal for adding a new habit -->
+      <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal">
+          <div class="modal-header">
+            <h3>New Habit</h3>
+            <button id="close-modal" class="close-btn">&times;</button>
+          </div>
+          <form id="add-form" action="/add" method="post" class="habit-form">
+            <input name="name" placeholder="Habit name" required />
+            <textarea name="description" placeholder="Optional description" rows="3"></textarea>
+            <div style="display:flex; gap:12px; margin-top:10px;">
+              <button type="submit" class="btn">ADD</button>
+              <button type="button" id="cancel-modal" class="btn">CANCEL</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <script>
+        (function(){
+          const openBtn = document.getElementById('open-modal');
+          const overlay = document.getElementById('modal-overlay');
+          const closeBtn = document.getElementById('close-modal');
+          const cancelBtn = document.getElementById('cancel-modal');
+          if(openBtn){ openBtn.addEventListener('click', ()=> overlay.classList.remove('hidden')); }
+          if(closeBtn){ closeBtn.addEventListener('click', ()=> overlay.classList.add('hidden')); }
+          if(cancelBtn){ cancelBtn.addEventListener('click', ()=> overlay.classList.add('hidden')); }
+          if(overlay){ overlay.addEventListener('click', (e)=>{ if(e.target===overlay) overlay.classList.add('hidden'); }); }
+        })();
+        // auto-hide message banner after 5 seconds
+        (function(){
+          const msg = document.querySelector('.message');
+          if (!msg) return;
+          setTimeout(()=>{
+            msg.style.opacity = '0';
+            setTimeout(()=>{ if(msg && msg.parentNode) msg.parentNode.removeChild(msg); }, 500);
+          }, 5000);
+        })();
+      </script>
+    </div>
+  </body>
+  </html>
