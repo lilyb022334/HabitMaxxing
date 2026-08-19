@@ -1,11 +1,21 @@
 [
   {
-    "name": "Gym",
+    "name": "Drawing",
+    "description": "",
+    "created_at": "2026-08-19T18:37:35.850Z",
+    "id": "1787164655850307",
+    "completions": [
+      "2026-08-19"
+    ]
+  },
+  {
+    "name": "Workout",
     "description": "",
     "created_at": "2026-08-18T21:19:15.497Z",
     "id": "1787087955497427",
     "completions": [
-      "2026-08-17"
+      "2026-08-17",
+      "2026-08-19"
     ]
   },
   {

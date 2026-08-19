@@ -4,6 +4,7 @@ const path = require('path');
 
 const app = express();
 const DATA_FILE = path.join(__dirname, 'habits.json');
+const JOURNALS_FILE = path.join(__dirname, 'journals.json');
 
 app.set('views', path.join(__dirname, 'templates'));
 app.set('view engine', 'ejs');
@@ -29,6 +30,19 @@ async function loadHabits() {
 
 async function saveHabits(habits) {
   await fs.writeFile(DATA_FILE, JSON.stringify(habits, null, 2), 'utf8');
+}
+
+async function loadJournals() {
+  try {
+    const txt = await fs.readFile(JOURNALS_FILE, 'utf8');
+    return JSON.parse(txt);
+  } catch (e) {
+    return {};
+  }
+}
+
+async function saveJournals(journals) {
+  await fs.writeFile(JOURNALS_FILE, JSON.stringify(journals, null, 2), 'utf8');
 }
 
 app.get('/', async (req, res) => {
@@ -137,10 +151,31 @@ app.get('/calendar', async (req, res) => {
   const year = parseInt(req.query.year) || now.getFullYear();
   const month = typeof req.query.month !== 'undefined' ? parseInt(req.query.month) : now.getMonth();
   const habits = (await loadHabits()).map(ensureHabitShape);
+  const journals = await loadJournals();
   const weeks = monthGrid(year, month);
   // create day strings
   const weeksStr = weeks.map(week => week.map(d => d ? d.toISOString().slice(0,10) : null));
-  res.render('calendar', { habits, weeks: weeksStr, year, month });
+  res.render('calendar', { habits, weeks: weeksStr, year, month, journals });
+});
+
+// Get journal entry for a specific date: /data/journal?date=YYYY-MM-DD
+app.get('/data/journal', async (req, res) => {
+  const date = req.query.date;
+  if (!date) return res.status(400).json({ ok: false });
+  const journals = await loadJournals();
+  const text = journals[date] || '';
+  res.json({ ok: true, date, text });
+});
+
+// Save journal entry for a date. Body: { date: 'YYYY-MM-DD', text: '...' }
+app.post('/journal', async (req, res) => {
+  const { date, text } = req.body;
+  if (!date) return res.status(400).json({ ok: false });
+  const journals = await loadJournals();
+  if (text && String(text).trim().length > 0) journals[date] = String(text);
+  else delete journals[date];
+  await saveJournals(journals);
+  res.json({ ok: true, date });
 });
 
 app.get('/data/habits', async (req, res) => {
